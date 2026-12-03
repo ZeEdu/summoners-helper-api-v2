@@ -30,8 +30,7 @@ O Summoner's Helper permite que jogadores consultem guias, criem suas próprias 
 **Painel Admin**
 
 - Dashboard administrativo.
-- Consulta e revisão de denúncias de guias.
-- Consulta e revisão de denúncias de comentários.
+- Consulta e revisão de denúncias de guias e comentários.
 - Ações de moderação, como arquivamento e bloqueio de conteúdo.
 - Acesso protegido por autenticação e verificação de administrador do sistema.
 
@@ -312,16 +311,6 @@ Os domínios são registrados no Registro.br, mas a zona DNS é gerenciada pela 
 | `www.summoners-helper.com.br`   | `mobile-web`           |   `80` | Mobile Web.                |
 | `admin.summoners-helper.com.br` | `api-admin-production` | `3000` | Painel administrativo.     |
 | `api.summoners-helper.com.br`   | `api-admin-production` | `3000` | API NestJS.                |
-
-Para configurar um domínio novo:
-
-1. Em **Team → Platform → Domains** no Northflank, adicione/verifique o domínio raiz e depois cadastre os subdomínios necessários.
-2. Para a verificação do domínio raiz, publique na Cloudflare o registro TXT fornecido pelo Northflank.
-3. Para direcionar o domínio raiz (`@`), configure o registro ALIAS/ANAME ou CNAME Flattening solicitado pelo Northflank. Na Cloudflare, o CNAME Flattening permite usar o destino informado pelo Northflank no domínio raiz.
-4. Para cada subdomínio, crie na Cloudflare o CNAME com o nome e o destino exatos apresentados pelo Northflank.
-5. Mantenha os registros como **DNS only** durante a configuração, verifique os domínios no Northflank e associe-os à Service e à porta correspondentes na seção de Networking.
-
-Os destinos CNAME e os valores de verificação devem sempre ser copiados da interface do Northflank. Eles podem ser específicos da configuração e não devem ser presumidos ou reutilizados entre subdomínios.
 
 ### Configuração da Service `api-admin-production`
 
