@@ -1,5 +1,5 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common'
-import { I18nService } from 'nestjs-i18n'
+import { I18nContext, I18nService } from 'nestjs-i18n'
 
 import { UserDtoWithPuuid } from '@org/contracts'
 
@@ -13,13 +13,15 @@ import { ChampionsLookup } from './lookups/champions.lookup'
 import { ItemsLookup } from './lookups/items.lookup'
 import { RunesLookup } from './lookups/runes-reforged.lookup'
 import { SummonersSpellLookup } from './lookups/summoner-spell.lookup'
+import I18nHelpers from '../helpers/i18n.helpers'
 
 @Injectable()
 export class DataDragonTransformerService {
   constructor(private i18n: I18nService<I18nTranslations>) {}
 
   transformChampionsMastery(championMastery: ChampionMastery): IChampionMasteryResponse {
-    const champion = ChampionsLookup.getChampionById(championMastery.championId)
+    const locale = I18nHelpers.resolveLanguage(I18nContext.current()?.lang)
+    const champion = ChampionsLookup.getChampionById(championMastery.championId, locale)
     return {
       championId: championMastery.championId,
       championLevel: championMastery.championLevel,
@@ -62,6 +64,8 @@ export class DataDragonTransformerService {
     mainPerks
     secondaryPerks
   } {
+    const locale = I18nHelpers.resolveLanguage(I18nContext.current()?.lang)
+
     const gameDuration = match.info.gameDuration
     const gameMode = match.info.gameMode
     const gameType = match.info.gameType
@@ -80,7 +84,7 @@ export class DataDragonTransformerService {
 
     const win = userFromParticipants.win
     const championId = userFromParticipants.championId
-    const champion = ChampionsLookup.getChampionById(championId)
+    const champion = ChampionsLookup.getChampionById(championId, locale)
     const championName = champion.name
 
     const lane = userFromParticipants.lane
@@ -92,8 +96,7 @@ export class DataDragonTransformerService {
     const assists = userFromParticipants.assists
 
     const spellsIds = [userFromParticipants.summoner1Id, userFromParticipants.summoner2Id]
-
-    const spells = spellsIds.map(SummonersSpellLookup.getSummonerSpellById)
+    const spells = spellsIds.map((id) => SummonersSpellLookup.getSummonerSpellById(id, locale))
 
     const mainPerksIds = {
       style: userFromParticipants.perks.styles[0].style,
@@ -101,8 +104,8 @@ export class DataDragonTransformerService {
     }
 
     const mainPerks = {
-      style: RunesLookup.getMainRuneById(mainPerksIds.style),
-      slots: mainPerksIds.slots.map(RunesLookup.getRuneSlotById),
+      style: RunesLookup.getMainRuneById(mainPerksIds.style, locale),
+      slots: mainPerksIds.slots.map((id) => RunesLookup.getRuneSlotById(id, locale)),
     }
 
     const secondaryPerksIds = {
@@ -111,8 +114,8 @@ export class DataDragonTransformerService {
     }
 
     const secondaryPerks = {
-      style: RunesLookup.getMainRuneById(secondaryPerksIds.style),
-      slots: secondaryPerksIds.slots.map(RunesLookup.getRuneSlotById),
+      style: RunesLookup.getMainRuneById(secondaryPerksIds.style, locale),
+      slots: secondaryPerksIds.slots.map((id) => RunesLookup.getRuneSlotById(id, locale)),
     }
 
     const itemsId = [
@@ -125,7 +128,9 @@ export class DataDragonTransformerService {
       userFromParticipants.item6,
     ]
 
-    const items = itemsId.filter((item) => item > 0).map(ItemsLookup.getItemById)
+    const items = itemsId
+      .filter((item) => item > 0)
+      .map((id) => ItemsLookup.getItemById(id, locale))
 
     return {
       gameDuration,

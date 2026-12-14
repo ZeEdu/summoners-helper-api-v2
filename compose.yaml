@@ -41,6 +41,7 @@ services:
       - --configuration=development
     environment:
       NODE_ENV: development
+      SEED_DEMO_DATA: 'true'
       NX_WORKSPACE_DATA_DIRECTORY: /tmp/nx-workspace-data
       NX_VERBOSE_LOGGING: 'true'
       NX_DAEMON: 'false'

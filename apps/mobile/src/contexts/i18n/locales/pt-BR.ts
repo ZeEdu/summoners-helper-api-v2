@@ -475,6 +475,7 @@ const register = {
     },
   },
   submit: 'Cadastrar',
+  loading: 'Carregando...',
 }
 
 const errorFeedback = {

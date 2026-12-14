@@ -14,6 +14,9 @@ import { useAuthContext } from '../../../../contexts/auth/useAuth'
 import useI18n from '../../../../contexts/i18n/useI18n'
 import useZodResolver from '../../../../hooks/useZodResolver'
 import ChangeLanguageButton from '../../main/profile/change-language-button/ChangeLanguageButton'
+import { ActivityIndicator } from 'react-native-paper'
+
+type ApiErrorsType = Partial<{ [K in keyof CreateUserDto]: string[] }>
 
 export default function Register() {
   const i18n = useI18n()
@@ -34,8 +37,8 @@ export default function Register() {
     },
   })
 
-  type ApiErrorsType = Partial<{ [K in keyof CreateUserDto]: string[] }>
   const [apiErrors, setApiErrors] = useState<ApiErrorsType | undefined>(undefined)
+  const [loading, setLoading] = useState<boolean>(false)
 
   navigation.setOptions({
     headerRight: () => (
@@ -46,6 +49,7 @@ export default function Register() {
   })
 
   const onSubmit = async (formData: CreateUserDto) => {
+    setLoading(true)
     console.log({ formData })
 
     const register = await authContext.register({
@@ -53,6 +57,8 @@ export default function Register() {
       username: formData.username,
       password: formData.password,
     })
+
+    setLoading(false)
 
     if (!register.success) {
       if (register.errors) {
@@ -93,6 +99,7 @@ export default function Register() {
         name="password"
         control={control}
         inputOptions={{
+          secureTextEntry: true,
           label: i18n.t('register.fields.password.label'),
           placeholder: i18n.t('register.fields.password.placeholder'),
         }}
@@ -101,7 +108,12 @@ export default function Register() {
       <ApiFieldErrors apiErrors={apiErrors?.password} />
 
       <View>
-        <StyledButton onPress={handleSubmit(onSubmit)}>{i18n.t('register.submit')}</StyledButton>
+        <StyledButton onPress={handleSubmit(onSubmit)} disabled={loading}>
+          <View style={style.buttonContent}>
+            {loading && <ActivityIndicator />}
+            {loading ? i18n.t('register.loading') : i18n.t('register.submit')}
+          </View>
+        </StyledButton>
       </View>
     </View>
   )
@@ -119,5 +131,10 @@ const style = StyleSheet.create({
     borderColor: 'black',
     borderRadius: 3,
     padding: 12,
+  },
+  buttonContent: {
+    flexDirection: 'row',
+    gap: 16,
+    alignItems: 'center',
   },
 })

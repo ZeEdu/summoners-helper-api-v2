@@ -1,9 +1,15 @@
 import { ItemsDataDragon } from '../dto/item.dto'
 
-const itemsJSON: ItemsDataDragon = require(`../../../assets/ddragon/item.json`)
+const ptItemsJSON: ItemsDataDragon = require(`../../../assets/ddragon/pt_BR/item.json`)
+const enItemsJSON: ItemsDataDragon = require(`../../../assets/ddragon/en_US/item.json`)
 
-function getItemById(itemId: number) {
-  return itemsJSON['data'][itemId]
+const JSON = {
+  pt: ptItemsJSON,
+  en: enItemsJSON,
+}
+
+function getItemById(itemId: number, locale: 'pt' | 'en') {
+  return JSON[locale]['data'][itemId]
 }
 
 export const ItemsLookup = { getItemById }
