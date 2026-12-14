@@ -1,8 +1,7 @@
 # Summoner's Helper v2
 
-Aplicação full-stack para criação, consulta e gerenciamento de guias de League of Legends. O projeto reúne um aplicativo multiplataforma, um painel administrativo e uma API, organizados em um monorepo Nx. Acessavel em [summoners-helper.com.br](https://www.summoners-helper.com.br/). <a href="https://www.summoners-helper.com.br" target="_blank">summoners-helper.com.br</a>
-
-
+Aplicação full-stack para criação, consulta e gerenciamento de guias de League of Legends. O projeto reúne um aplicativo multiplataforma, um painel administrativo e uma API, organizados em um monorepo Nx. 
+Acessível em [summoners-helper.com.br](https://www.summoners-helper.com.br/).
 
 ## Visão geral
 
