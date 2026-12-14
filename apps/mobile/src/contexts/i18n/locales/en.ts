@@ -475,6 +475,7 @@ const register = {
     },
   },
   submit: 'Sign up',
+  loading: 'Loading...',
 }
 
 const errorFeedback = {
