@@ -45,7 +45,8 @@ const createItems = (startingItemId: string, coreItemIds: string[]): Guide['item
   {
     rowName: 'Itens iniciais',
     itemsList: [{ itemId: startingItemId }, { itemId: '2003' }],
-    description: 'Linha inicial de demonstração. Os itens servem para validar a exibição dos ícones e da lista.',
+    description:
+      'Linha inicial de demonstração. Os itens servem para validar a exibição dos ícones e da lista.',
   },
   {
     rowName: 'Botas',
@@ -55,7 +56,8 @@ const createItems = (startingItemId: string, coreItemIds: string[]): Guide['item
   {
     rowName: 'Exemplo de itemização',
     itemsList: coreItemIds.map((itemId) => ({ itemId })),
-    description: 'Itens ilustrativos para preencher a seção. Não representam uma build recomendada.',
+    description:
+      'Itens ilustrativos para preencher a seção. Não representam uma build recomendada.',
   },
 ]
 
@@ -87,8 +89,7 @@ const createDemoGuide = (input: DemoGuideInput, patchVersion: string): DemoGuide
   bonusSlotOne: 'ADAPTIVE',
   bonusSlotTwo: 'MOVEMENT_SPEED',
   bonusSlotThree: 'BASE_HEALTH',
-  bonusDescription:
-    'Atributos bônus ilustrativos para preencher os três espaços da interface.',
+  bonusDescription: 'Atributos bônus ilustrativos para preencher os três espaços da interface.',
 
   firstSpell: input.firstSpell,
   secondSpell: input.secondSpell,

@@ -31,7 +31,7 @@ export class DemoSeedService implements OnApplicationBootstrap {
     try {
       await this.seed()
     } catch (error) {
-      const message = error instanceof Error ? error.stack ?? error.message : String(error)
+      const message = error instanceof Error ? (error.stack ?? error.message) : String(error)
       this.logger.error('Falha ao inserir os dados de demonstração.', message)
       throw error
     }
