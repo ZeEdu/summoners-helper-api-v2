@@ -16,19 +16,11 @@ import { RiotApiModule } from './riot-api/riot-api.module'
 import { UsersModule } from './users/users.module'
 import { DemoSeedModule } from './seeds/demo-seed.module'
 import { join } from 'path'
-import { existsSync } from 'fs'
 
 const isProduction = process.env.NODE_ENV === 'production'
 const apiPrefix = process.env.API_PREFIX ?? 'api'
 
 const adminPath = join(process.cwd(), 'admin')
-
-console.log('[Static Admin]', {
-  cwd: process.cwd(),
-  dirname: __dirname,
-  adminPath,
-  indexExists: existsSync(join(adminPath, 'index.html')),
-})
 
 @Module({
   imports: [
