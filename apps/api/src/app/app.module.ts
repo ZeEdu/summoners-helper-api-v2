@@ -14,20 +14,13 @@ import { LoggerMiddleware } from './middlewares/logger.middleware'
 import { ReportModule } from './report/report.module'
 import { RiotApiModule } from './riot-api/riot-api.module'
 import { UsersModule } from './users/users.module'
+import { DemoSeedModule } from './seeds/demo-seed.module'
 import { join } from 'path'
-import { existsSync } from 'fs'
 
 const isProduction = process.env.NODE_ENV === 'production'
 const apiPrefix = process.env.API_PREFIX ?? 'api'
 
 const adminPath = join(process.cwd(), 'admin')
-
-console.log('[Static Admin]', {
-  cwd: process.cwd(),
-  dirname: __dirname,
-  adminPath,
-  indexExists: existsSync(join(adminPath, 'index.html')),
-})
 
 @Module({
   imports: [
@@ -57,6 +50,9 @@ console.log('[Static Admin]', {
     ReportModule,
     DataDragonModule,
     CommentsModule,
+    ...(process.env.NODE_ENV === 'development' && process.env.SEED_DEMO_DATA === 'true'
+      ? [DemoSeedModule]
+      : []),
   ],
   controllers: [AppController],
   providers: [AppService],
